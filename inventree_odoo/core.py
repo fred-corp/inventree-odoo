@@ -32,7 +32,7 @@ class InvenTreeOdooPlugin(ScheduleMixin, SettingsMixin, EventMixin, InvenTreePlu
     SLUG = "inventree-odoo"
     TITLE = "InvenTree Odoo Connector"
     DESCRIPTION = "Sync stock levels and purchase orders between InvenTree and Odoo"
-    VERSION = "0.0.1"
+    VERSION = "0.0.2"
     AUTHOR = "fred-corp"
 
     # --- Settings, configured in InvenTree admin under Plugin Settings -------
