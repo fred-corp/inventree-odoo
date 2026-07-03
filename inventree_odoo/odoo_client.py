@@ -73,7 +73,7 @@ class OdooClient:
             {
                 "name": name,
                 "default_code": default_code,
-                "type": "product",
+                "type": "storable",  # Odoo 17+: was 'product' in <=16, renamed to 'storable'
                 "list_price": list_price,
             },
         )
