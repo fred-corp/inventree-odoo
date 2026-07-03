@@ -61,8 +61,11 @@ class OdooClient:
     def write(self, model: str, ids: list[int], values: dict) -> bool:
         return self.execute(model, "write", ids, values)
 
-    def find_or_create_product(self, default_code: str, name: str, list_price: float = 0.0) -> int:
-        """Match an InvenTree part to an Odoo product.product via internal reference (default_code)."""
+    def find_or_create_product(self, default_code: str, name: str, list_price: float = 0.0,
+                                product_type: str = "consu") -> int:
+        """Match an InvenTree part to an Odoo product.product via internal reference (default_code).
+        product_type valid values vary by Odoo edition/version - check via fields_get on
+        product.template if unsure ('consu' = Goods, though the exact value may vary by version/edition)."""
         existing = self.search_read(
             "product.product", [["default_code", "=", default_code]], ["id"], limit=1
         )
@@ -73,7 +76,7 @@ class OdooClient:
             {
                 "name": name,
                 "default_code": default_code,
-                "type": "storable",  # Odoo 17+: was 'product' in <=16, renamed to 'storable'
+                "type": product_type,
                 "list_price": list_price,
             },
         )

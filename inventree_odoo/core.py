@@ -32,7 +32,7 @@ class InvenTreeOdooPlugin(ScheduleMixin, SettingsMixin, EventMixin, InvenTreePlu
     SLUG = "inventree-odoo"
     TITLE = "InvenTree Odoo Connector"
     DESCRIPTION = "Sync stock levels and purchase orders between InvenTree and Odoo"
-    VERSION = "0.0.2"
+    VERSION = "0.1.0"
     AUTHOR = "fred-corp"
 
     # --- Settings, configured in InvenTree admin under Plugin Settings -------
@@ -67,6 +67,13 @@ class InvenTreeOdooPlugin(ScheduleMixin, SettingsMixin, EventMixin, InvenTreePlu
             "name": "Default Supplier Partner ID",
             "description": "Default res.partner ID used when auto-creating purchase orders",
             "default": "",
+        },
+        "ODOO_PRODUCT_TYPE": {
+            "name": "Odoo Product Type",
+            "description": "Value for product.template.type when creating new products. "
+                           "Run fields_get on product.template to find valid values for your Odoo instance "
+                           "('consu' = Goods, though the exact value may vary by version/edition).",
+            "default": "consu",
         },
         "AUTO_CREATE_PURCHASE_ORDERS": {
             "name": "Auto-create Purchase Orders",
@@ -127,6 +134,7 @@ class InvenTreeOdooPlugin(ScheduleMixin, SettingsMixin, EventMixin, InvenTreePlu
             product_id = client.find_or_create_product(
                 default_code=part.IPN,
                 name=part.full_name,
+                product_type=self.get_setting("ODOO_PRODUCT_TYPE"),
             )
 
             total_stock = part.total_stock
@@ -157,7 +165,8 @@ class InvenTreeOdooPlugin(ScheduleMixin, SettingsMixin, EventMixin, InvenTreePlu
         for part in low_stock_parts:
             if not part.IPN:
                 continue
-            product_id = client.find_or_create_product(part.IPN, part.full_name)
+            product_id = client.find_or_create_product(part.IPN, part.full_name,
+                                                        product_type=self.get_setting("ODOO_PRODUCT_TYPE"))
             qty_to_order = max(part.minimum_stock - part.total_stock, 0)
             if qty_to_order <= 0:
                 continue

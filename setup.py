@@ -2,7 +2,7 @@ import setuptools
 
 setuptools.setup(
     name="inventree-odoo",
-    version="0.0.2",
+    version="0.1.0",
     description="InvenTree plugin to sync stock and purchase orders with Odoo",
     author="fred-corp",
     packages=setuptools.find_packages(),
